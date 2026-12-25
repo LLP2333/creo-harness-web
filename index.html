@@ -26,7 +26,6 @@
       <a href="#how">工作方式</a>
       <a href="#start">上手</a>
       <a href="#requirements">系统要求</a>
-      <a href="https://account.qvqw.date">账号中心</a>
     </nav>
     <a class="btn btn-small" href="#get">下载</a>
   </div>
@@ -176,7 +175,7 @@
       <ol class="steps">
         <li>
           <h3>启动 Windows 客户端</h3>
-          <p>首次使用请先<a href="https://account.qvqw.date/register">免费注册账号</a>。填写邮箱和图形验证码，收到邮件后输入验证码并设置密码。运行 <a href="#get">Windows 安装器</a>。它会识别已安装的 Creo，多版本时可选择目标，也可手动指定 Common Files。安装完成后打开 Creo Parametric 和 Creo Harness，选择模型工作目录，用邮箱和密码登录并启动服务。</p>
+          <p>无需注册账号。运行 <a href="#get">Windows 安装器</a>。它会识别已安装的 Creo，多版本时可选择目标，也可手动指定 Common Files。安装完成后打开 Creo Parametric 和 Creo Harness，选择模型工作目录并启动服务。</p>
         </li>
         <li>
           <h3>连接 DeepSeek Harness</h3>
@@ -201,7 +200,7 @@
           <div><dt>Creo</dt><dd>Creo Parametric 6.0.6.0 或更高版本。Creo 8 及以上选基于 Creo 8.0.0.0 构建的安装器，Creo 6、7 选基于 Creo 6.0.6.0 构建的安装器</dd></div>
           <div><dt>Windows 工作站</dt><dd>Windows 10/11 x64。运行包自带 JRE、dufs 和 WebView2，无需另装</dd></div>
           <div><dt>对话端</dt><dd>DeepSeek Harness 网页或桌面端，以及你自己的 AI 模型配置</dd></div>
-          <div><dt>网络</dt><dd>两端通过受信任的局域网或 VPN 互通。首次登录需要联网。断网后，可在管理员设置的离线时限内启动服务。</dd></div>
+          <div><dt>网络</dt><dd>两端通过受信任的局域网或 VPN 互通。安装和启动服务无需联网，检查更新和在线 AI 模型需要访问公网。</dd></div>
         </dl>
       </div>
       <div>
@@ -241,16 +240,10 @@
         </details>
         <details>
           <summary>更新客户端和本机 DSH 插件</summary>
-          <p>如果你通过 v0.4.0 安装器安装，请先停止服务，退出客户端，再运行一次与本机 Creo 版本对应的新版安装器。原有模型工作目录和配置会保留。</p>
-          <p>此后客户端会自动检查新版。在「运行状态」中点击「更新并重启」即可升级。</p>
+          <p>客户端会自动检查新版。在「运行状态」中点击「更新并重启」即可升级。</p>
+          <p>从 v0.4.0 或 v0.8.0 升级，或工作站无法访问公网时，请先停止服务，退出客户端，再运行一次与本机 Creo 版本对应的新版安装器。原有模型工作目录和配置会保留。</p>
           <p>更新插件时，客户端会等当前 Creo 操作完成，再请求 DSH 正常退出。若 DSH 暂时无法退出，更新会等待。升级完成或恢复旧版后，客户端会重新打开原先运行的 DSH。</p>
         </details>
-        <details>
-          <summary>账号登录、找回密码与更换设备</summary>
-          <p>原先用邮件验证码登录的用户可用原邮箱<a href="https://account.qvqw.date/reset">找回密码</a>，保留原账号和数据。如果客户端仍要求输入激活码或邮件验证码，请在<a href="https://github.com/LLP2333/creo-harness-web/releases/latest">发布页</a>核对版本。</p>
-          <p>换电脑时，在<a href="https://account.qvqw.date/devices">我的设备</a>中解绑旧电脑，即可释放名额。昵称和手机号可在<a href="https://account.qvqw.date/profile">个人资料</a>中选填。</p>
-        </details>
-        <p id="commercial">工作站无法访问公网？<a href="https://github.com/LLP2333/creo-harness-web/issues/new?title=%E5%95%86%E7%94%A8%E7%A6%BB%E7%BA%BF%E7%89%88%E5%92%A8%E8%AF%A2">咨询商用离线部署</a></p>
       </div>
     </div>
   </section>

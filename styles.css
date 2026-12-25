@@ -494,7 +494,7 @@ blockquote {
 .download-help li + li, .download-help p + p { margin-top: 8px; }
 .download-help details[open] { padding-bottom: 16px; }
 .download-help a { text-underline-offset: 3px; }
-.download-help > p { border-top: 1px solid var(--rule-dark); padding-top: 16px; }
+.download-help details:last-of-type { border-bottom: 1px solid var(--rule-dark); }
 
 /* 页脚 */
 .footer {
