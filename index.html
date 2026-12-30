@@ -40,7 +40,7 @@
         <p class="eyebrow">面向 Creo Parametric 的 AI 助手</p>
         <h1>用对话修改 Creo 模型，<br>每一步都有回读。</h1>
         <p class="lede">
-          在 DeepSeek Harness 里说出你要改什么。Creo Harness 负责核对目标、写入、再生，再把模型里的实际结果读回来给你看。参数、尺寸、关系式和原生特征都能这样操作。
+          在 Codex 等支持 MCP 的 AI 客户端里说出你要改什么。Creo Harness 负责核对目标、写入、再生，再把模型里的实际结果读回来给你看。也可以直接用本机网页修改参数、查看 STEP 预览。
         </p>
         <div class="hero-actions">
           <a class="btn" href="#get">下载 Windows 安装器</a>
@@ -136,10 +136,10 @@
 
       <div class="arch">
         <div class="arch-col">
-          <p class="arch-host">你的电脑</p>
-          <div class="node">DSH 对话<small>Creo Assistant Skill → MCP</small></div>
-          <div class="node">参数面板<small>DSH Host → Control API</small></div>
-          <div class="node node-quiet">CAD Viewer<small>浏览器中的 STEP 预览</small></div>
+          <p class="arch-host">使用入口</p>
+          <div class="node">AI 对话<small>本机或局域网 MCP</small></div>
+          <div class="node">模型工作台<small>本机浏览器 · 参数和操作记录</small></div>
+          <div class="node node-quiet">STEP 预览<small>本机浏览器 · 模型结构和几何</small></div>
         </div>
 
         <div class="arch-link" aria-hidden="true"><span>HTTP</span></div>
@@ -161,7 +161,7 @@
       </div>
 
       <ul class="facts">
-        <li><strong>23</strong><span>个经过收敛的 AI 工具，而不是把全部底层接口直接交给模型</span></li>
+        <li><strong>31</strong><span>个 MCP 工具，可启动 Creo、检查模型、修改参数和导出工程图</span></li>
         <li><strong>0</strong><span>次隐式保存。修改成功不等于已保存，落盘由你决定</span></li>
         <li><strong>HTTP</strong><span>传输命令和文件，不需要挂载共享盘，浏览器不直连 Creo 服务</span></li>
       </ul>
@@ -175,11 +175,11 @@
       <ol class="steps">
         <li>
           <h3>启动 Windows 客户端</h3>
-          <p>无需注册账号。运行 <a href="#get">Windows 安装器</a>。它会识别已安装的 Creo，多版本时可选择目标，也可手动指定 Common Files。安装完成后打开 Creo Parametric 和 Creo Harness，选择模型工作目录并启动服务。</p>
+          <p>运行 <a href="#get">Windows 安装器</a>。打开 Creo Harness，核对 Creo 安装目录，选择已有的模型工作目录，点「保存并连接」。若 Creo 还没运行，点「启动 Creo」。</p>
         </li>
         <li>
-          <h3>连接 DeepSeek Harness</h3>
-          <p>同机使用时，先安装 DSH 桌面端，打开一次并完全退出。启动 Creo Harness 后，它会安装随附的 Creo 插件。若 DSH 此时已打开，请完全退出 DSH，在 Creo Harness 中重试。安装成功后重新打开 DSH。两台电脑请按<a href="#remote">异机连接</a>设置。</p>
+          <h3>接入 AI 或打开工作台</h3>
+          <p>在「接入 AI → 本机」复制 Codex 命令并在本机执行，也可以把 MCP 地址添加到其他 AI 客户端。另一台电脑可通过<a href="#remote">局域网接入</a>。只用浏览器时，点「打开模型工作台」。</p>
         </li>
         <li>
           <h3>打开模型，开始对话</h3>
@@ -199,8 +199,8 @@
         <dl class="specs">
           <div><dt>Creo</dt><dd>Creo Parametric 6.0.6.0 或更高版本。Creo 8 及以上选基于 Creo 8.0.0.0 构建的安装器，Creo 6、7 选基于 Creo 6.0.6.0 构建的安装器</dd></div>
           <div><dt>Windows 工作站</dt><dd>Windows 10/11 x64。运行包自带 JRE、dufs 和 WebView2，无需另装</dd></div>
-          <div><dt>对话端</dt><dd>DeepSeek Harness 网页或桌面端，以及你自己的 AI 模型配置</dd></div>
-          <div><dt>网络</dt><dd>两端通过受信任的局域网或 VPN 互通。安装和启动服务无需联网，检查更新和在线 AI 模型需要访问公网。</dd></div>
+          <div><dt>对话端</dt><dd>支持 Streamable HTTP MCP 的 AI 客户端。使用本机网页工作台无需配置 AI。</dd></div>
+          <div><dt>网络</dt><dd>安装和启动本机服务无需联网。检查更新需要访问 GitHub。跨电脑接入 AI 时，两台电脑需在同一可信的直连私有 IPv4 子网。</dd></div>
         </dl>
       </div>
       <div>
@@ -221,7 +221,7 @@
       <div class="download-main">
         <img src="assets/icon.png" alt="" width="64" height="64" loading="lazy">
         <h2>安装 Creo Harness</h2>
-        <p class="section-lede">按工作站上的 Creo 版本选择安装器：选不高于本机版本的那一个，同大版本优先。安装器内含完整运行包和同版本的 DeepSeek Harness（DSH）插件，安装时无需联网下载，也可以直接拷贝到其他电脑运行。</p>
+        <p class="section-lede">按工作站上的 Creo 版本选择完整离线安装器。客户端内置 MCP 和网页工作台。<strong>从 v0.9.0 或更早版本升级，请先退出旧客户端，再运行下方安装器。</strong></p>
         <div class="download-buttons">
           <a class="btn" href="https://github.com/LLP2333/creo-harness-web/releases/latest/download/CreoHarnessSetup-Creo6.exe">基于 Creo 6.0.6.0 构建</a>
           <a class="btn" href="https://github.com/LLP2333/creo-harness-web/releases/latest/download/CreoHarnessSetup-Creo8.exe">基于 Creo 8.0.0.0 构建</a>
@@ -231,18 +231,18 @@
       <div class="download-help">
         <h3>使用帮助</h3>
         <details>
-          <summary>在另一台电脑上连接 DSH</summary>
+          <summary>在另一台电脑上通过局域网接入 AI</summary>
           <ol id="remote">
-            <li>在 Windows 客户端的高级设置中开启「允许其他电脑通过局域网连接」，保存并启动服务。</li>
-            <li>在另一台电脑的 DSH 桌面端打开「插件 → 添加插件」，粘贴<a href="https://github.com/LLP2333/creo-harness-web/releases/latest/download/creo-harness-dsh-plugin-creo.tgz">独立插件下载链接</a>，或下载 TGZ 后填入本地路径。</li>
-            <li>进入「设置 → Creo 连接配置」，填写 Windows 客户端的服务地址和文件服务凭据。</li>
+            <li>在 Windows 客户端打开「接入 AI → 局域网」，选择本机私有 IPv4，点「开启局域网接入」。</li>
+            <li>分别复制地址和令牌，在另一台电脑的 AI 客户端中配置 MCP 地址和 Bearer 令牌。网页工作台仍只限本机访问。</li>
+            <li>HTTP 传输未加密，仅在可信子网开启。持有令牌的人可以修改和保存模型，也能直接强制停止 Creo，未保存的修改会丢失。</li>
           </ol>
         </details>
         <details>
-          <summary>更新客户端和本机 DSH 插件</summary>
-          <p>客户端会自动检查新版。在「运行状态」中点击「更新并重启」即可升级。</p>
-          <p>从 v0.4.0 或 v0.8.0 升级，或工作站无法访问公网时，请先停止服务，退出客户端，再运行一次与本机 Creo 版本对应的新版安装器。原有模型工作目录和配置会保留。</p>
-          <p>更新插件时，客户端会等当前 Creo 操作完成，再请求 DSH 正常退出。若 DSH 暂时无法退出，更新会等待。升级完成或恢复旧版后，客户端会重新打开原先运行的 DSH。</p>
+          <summary>首次升级与后续更新</summary>
+          <p>从 v0.9.0 或更早版本升级时，旧版的「检查更新」无法完成切换。按需保存模型，记下工作目录和模板，停止服务，从托盘退出客户端，再运行新版安装器。</p>
+          <p>若提示「无法读取本机设置」，点「重新配置」，核对 Creo 目录并重新选择工作目录，点「保存并连接」。请在设置中重新核对模板和端口。</p>
+          <p>v0.10.0 起的正式安装版会自动检查新版。在「设置 → 关于与更新」点「更新并重启」即可安装。离线工作站可继续使用完整安装器。</p>
         </details>
       </div>
     </div>
